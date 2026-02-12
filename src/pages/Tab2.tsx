@@ -1,25 +1,37 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonButton, IonContent, IonHeader, IonInput, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import ExploreContainer from '../components/ExploreContainer';
 import './Tab2.css';
+import { useState} from 'react';
 
-const Tab2: React.FC = () => {
+const Tabla: React.FC = () => {
+  const [numero, setnumero] = useState<number>(0);
+  const [tabla, setTabla] = useState<string[]>([]);
+
+  const generar = () =>
+    setTabla(Array.from({length: 14}, (_, i) => 
+      `${numero} x ${i + 1} = ${numero * (i + 1)}`));
+
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>Tab 2</IonTitle>
+          <IonTitle>Tabla</IonTitle>
         </IonToolbar>
       </IonHeader>
-      <IonContent fullscreen>
-        <IonHeader collapse="condense">
-          <IonToolbar>
-            <IonTitle size="large">Tab 2</IonTitle>
-          </IonToolbar>
-        </IonHeader>
-        <ExploreContainer name="Tab 2 page" />
+      <IonContent  className='ion-padding ion-text-center' fullscreen>
+        <IonInput
+          type="number"
+          placeholder="número"
+          onIonChange={e => setnumero(Number(e.detail.value))}
+        />
+        <IonButton expand='block' onClick={generar}>
+          Generar
+          </IonButton>
+
+          {(tabla.map((fila, i) => <p key={i}>{fila}</p>))}
       </IonContent>
     </IonPage>
   );
 };
 
-export default Tab2;
+export default Tabla;

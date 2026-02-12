@@ -1,25 +1,23 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import ExploreContainer from '../components/ExploreContainer';
 import './Tab1.css';
+import { home } from 'ionicons/icons';
 
-const Tab1: React.FC = () => {
+const Home: React.FC = () => {
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>Tab 1</IonTitle>
+          <IonTitle>Presentacion</IonTitle>
         </IonToolbar>
       </IonHeader>
-      <IonContent fullscreen>
-        <IonHeader collapse="condense">
-          <IonToolbar>
-            <IonTitle size="large">Tab 1</IonTitle>
-          </IonToolbar>
-        </IonHeader>
-        <ExploreContainer name="Tab 1 page" />
+
+      <IonContent className='ion-padding ion-text-center' fullscreen>
+        <img src="/public/foto.jpeg" width={250} alt="Foto"/>
+        <h1>Jose Cuevas 2018-6516</h1>
       </IonContent>
     </IonPage>
   );
 };
 
-export default Tab1;
+export default Home;
